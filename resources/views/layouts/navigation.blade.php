@@ -15,9 +15,23 @@
         </x-nav-link>
     @endif
     <form method="POST" action="{{ route('logout') }}">
-    @csrf
-    <button type="submit" class="px-3 py-1.5 text-sm text-red-600 hover:underline">
-        Keluar
-    </button>
-</form>
+        @csrf
+        <button type="submit" class="px-3 py-1.5 text-sm text-red-600 hover:underline">
+            Keluar
+        </button>
+    </form>
+    @if(auth()->user()->isAdmin())
+        <x-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')">
+            Pengguna
+        </x-nav-link>
+        <x-nav-link :href="route('admin.categories.index')" :active="request()->routeIs('admin.categories.*')">
+            Kategori
+        </x-nav-link>
+        <x-nav-link :href="route('admin.products.index')" :active="request()->routeIs('admin.products.*')">
+            Produk
+        </x-nav-link>
+        <x-nav-link :href="route('admin.customers.index')" :active="request()->routeIs('admin.customers.*')">
+            Pelanggan
+        </x-nav-link>
+    @endif
 </div>
